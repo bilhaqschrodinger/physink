@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B2545"/>
+    </linearGradient>
+    <linearGradient id="linkGrad" x1="18" y1="12" x2="46" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="10" y1="42" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#bgGrad)" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M26 24.5L31.5 19C34.5 16 39.5 16 42.5 19C45.5 22 45.5 27 42.5 30L37 35.5" stroke="url(#linkGrad)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M35 28L27 36C24.5 38.5 24.5 42.5 27 45" stroke="#BAE6FD" stroke-width="4.2" stroke-linecap="round" opacity="0.92"/>
+  <path d="M32 32V47M32 47L27.5 42.5M32 47L36.5 42.5" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11 43C15.5 39.5 20 39.5 24.5 43C29 46.5 35 46.5 39.5 43C44 39.5 48.5 39.5 53 43" stroke="url(#waveGrad)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M15 50.5C19 48 23 48 27 50.5C31 53 33 53 37 50.5C41 48 45 48 49 50.5" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
