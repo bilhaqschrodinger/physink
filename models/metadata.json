@@ -1,6 +1,38 @@
 {
-  "model_type": "XGBClassifier",
+  "model_type": "Hybrid Stacking (TF-IDF Char N-Gram 3-5 + XGBClassifier)",
+  "architecture": "hybrid_ngram_xgb",
   "feature_order": [
+    "panjang_url",
+    "jumlah_titik",
+    "jumlah_tanda_hubung",
+    "jumlah_garis_miring",
+    "alamat_ip",
+    "panjang_domain",
+    "jumlah_subdomain",
+    "panjang_path",
+    "jumlah_tanda_tanya",
+    "kata_kunci_sensitif",
+    "panjang_host",
+    "panjang_tld",
+    "tld_berisiko",
+    "tld_tepercaya",
+    "jumlah_angka_url",
+    "jumlah_angka_host",
+    "rasio_angka_url_x100",
+    "jumlah_karakter_khusus",
+    "ada_simbol_at",
+    "panjang_query",
+    "jumlah_parameter_query",
+    "jumlah_segmen_path",
+    "entropi_url_x100",
+    "entropi_host_x100",
+    "panjang_token_maks",
+    "ada_ekstensi_berisiko",
+    "jumlah_strip_host",
+    "rasio_vokal_host_x100",
+    "skor_char_ngram_x1000"
+  ],
+  "lexical_feature_order": [
     "panjang_url",
     "jumlah_titik",
     "jumlah_tanda_hubung",
@@ -30,86 +62,90 @@
     "jumlah_strip_host",
     "rasio_vokal_host_x100"
   ],
+  "ngram_feature_name": "skor_char_ngram_x1000",
+  "ngram_artifact": "char_ngram_pipeline.pkl",
   "label_mapping": {
     "0": "phishing",
     "1": "legitimate"
   },
-  "threshold_phishing": 0.4,
-  "hyperparameters": {
-    "max_depth": 9,
-    "scale_pos_weight": 0.45,
-    "best_iteration": 443
-  },
+  "threshold_phishing": 0.5,
+  "scale_pos_weight": 0.6,
   "dataset_sources": [
-    "kaggle_out_csv (henryhcooper/phishing-dataset: 75k phishing + 30k bare-domain legitimate)",
+    "kaggle_out_csv (henryhcooper/phishing-dataset: 75k phishing + 30k bare-domain legitimate + 1.2k Indonesian .id legitimate domain de-bias in train only)",
     "kaggle_phishing_site_urls (taruntiwarihp/phishing-site-urls: 75k phishing + 120k path-bearing legitimate)",
     "indo_phishing_urls"
   ],
-  "total_clean_rows": 300034,
+  "id_train_augmentation_rows": 1061,
+  "total_clean_rows": 301095,
   "split_info": {
     "method": "StratifiedGroupKFold(n_splits=5, registrable_domain)",
-    "train_rows": 240030,
+    "train_rows": 241091,
     "test_rows": 60004,
-    "train_domains": 109400,
+    "train_domains": 110392,
     "test_domains": 27348,
     "domain_overlap": 0
   },
-  "roc_auc_phishing": 0.9545,
+  "roc_auc_phishing": 0.9871,
+  "standalone_ngram_roc_auc": 0.9771,
   "metrics_at_threshold": {
-    "threshold": 0.4,
-    "accuracy": 0.8522,
-    "precision_phishing": 0.7982,
-    "recall_phishing": 0.9428,
-    "f1_phishing": 0.8645,
-    "fn_phishing_lolos": 1716,
-    "fp_legit_terblokir": 7151
+    "threshold": 0.5,
+    "accuracy": 0.9435,
+    "precision_phishing": 0.9524,
+    "recall_phishing": 0.9336,
+    "f1_phishing": 0.9429,
+    "fn_phishing_lolos": 1992,
+    "fp_legit_terblokir": 1400
   },
   "threshold_sweep": [
     {
       "threshold": 0.3,
-      "accuracy": 0.8242,
-      "precision_phishing": 0.7534,
-      "recall_phishing": 0.9641,
-      "f1_phishing": 0.8458,
-      "fn_phishing_lolos": 1077,
-      "fp_legit_terblokir": 9469,
-      "tp_phishing": 28922,
-      "tn_legitimate": 20536
+      "accuracy": 0.932,
+      "precision_phishing": 0.9084,
+      "recall_phishing": 0.9609,
+      "f1_phishing": 0.9339,
+      "fn_phishing_lolos": 1174,
+      "fp_legit_terblokir": 2908,
+      "tp_phishing": 28825,
+      "tn_legitimate": 27097
     },
     {
       "threshold": 0.35,
-      "accuracy": 0.8384,
-      "precision_phishing": 0.7755,
-      "recall_phishing": 0.9525,
-      "f1_phishing": 0.8549,
-      "fn_phishing_lolos": 1426,
-      "fp_legit_terblokir": 8270,
-      "tp_phishing": 28573,
-      "tn_legitimate": 21735
+      "accuracy": 0.9367,
+      "precision_phishing": 0.922,
+      "recall_phishing": 0.9541,
+      "f1_phishing": 0.9378,
+      "fn_phishing_lolos": 1377,
+      "fp_legit_terblokir": 2421,
+      "tp_phishing": 28622,
+      "tn_legitimate": 27584
     },
     {
       "threshold": 0.4,
-      "accuracy": 0.8522,
-      "precision_phishing": 0.7982,
-      "recall_phishing": 0.9428,
-      "f1_phishing": 0.8645,
-      "fn_phishing_lolos": 1716,
-      "fp_legit_terblokir": 7151,
-      "tp_phishing": 28283,
-      "tn_legitimate": 22854
+      "accuracy": 0.9401,
+      "precision_phishing": 0.9335,
+      "recall_phishing": 0.9476,
+      "f1_phishing": 0.9405,
+      "fn_phishing_lolos": 1573,
+      "fp_legit_terblokir": 2024,
+      "tp_phishing": 28426,
+      "tn_legitimate": 27981
     },
     {
       "threshold": 0.5,
-      "accuracy": 0.8717,
-      "precision_phishing": 0.8402,
-      "recall_phishing": 0.9179,
-      "f1_phishing": 0.8773,
-      "fn_phishing_lolos": 2463,
-      "fp_legit_terblokir": 5236,
-      "tp_phishing": 27536,
-      "tn_legitimate": 24769
+      "accuracy": 0.9435,
+      "precision_phishing": 0.9524,
+      "recall_phishing": 0.9336,
+      "f1_phishing": 0.9429,
+      "fn_phishing_lolos": 1992,
+      "fp_legit_terblokir": 1400,
+      "tp_phishing": 28007,
+      "tn_legitimate": 28605
     }
   ],
-  "avg_inference_latency_ms": 6.8789,
-  "trained_at_utc": "2026-12-25T02:02:40.755662+00:00"
+  "artifact_sizes_mb": {
+    "xgb_phishing.pkl": 0.88,
+    "char_ngram_pipeline.pkl": 0.43
+  },
+  "avg_inference_latency_ms": 6.08,
+  "trained_at_utc": "2026-12-28T02:44:33.537149+00:00"
 }
